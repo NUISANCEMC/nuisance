@@ -188,8 +188,13 @@ int NuWroInputHandler::ConvertNuwroMode(event *e) {
     }
   }
 
+  // 2p2h
   if (e->flag.mec) {
-    return 2*nu_nubar;
+    if (e->flag.cc) {
+      return InputHandler::kCC2p2h * nu_nubar;   // CC MEC:  +2 / -2
+    } else {
+      return InputHandler::kNC2p2h * nu_nubar;   // NC MEC: +53 / -53
+    } 
   }
 
   // Pion production

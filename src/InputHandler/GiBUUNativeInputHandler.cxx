@@ -109,15 +109,23 @@ int ConvertModeGiBUUtoNEUT(int gibuu_mode, int process_ID, int struck_nucleon_pd
     }
   }
   case 32:
-  case 33: { // 1Pi Bkg
-    return (IsNu ? 1 : -1) * (10 + 20 * (!IsCC));
-  }
+  case 33: { // 1Pi Bkg (non-resonant)
+    if (IsCC) {
+      return (IsNu ? 1 : -1) * 10;   // CC non-res 1pi background
+    } else {
+      return (IsNu ? 1 : -1) * 40;   // NC non-res 1pi background
+    }
+  } 
   case 34: { // DIS
     return (IsNu ? 1 : -1) * (26 + 20 * (!IsCC));
   }
   case 35:
   case 36: { // MEC/2p-2h
-    return (IsNu ? 1 : -1) * (2 + 40 * (!IsCC));
+    if (IsCC) {
+      return (IsNu ? 1 : -1) * 2;   // CC MEC:  +2 / -2
+    } else {
+      return (IsNu ? 1 : -1) * 53;   // NC MEC: +53 / -53
+    }
   }
   case 37: { // MultiPi
     return (IsNu ? 1 : -1) * (21 + 20 * (!IsCC));
